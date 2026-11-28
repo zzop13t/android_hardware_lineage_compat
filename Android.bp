@@ -265,6 +265,25 @@ cc_prebuilt_library_shared {
     compile_multilib: "both",
 }
 
+cc_prebuilt_library_shared {
+    name: "libssl-v33",
+    vendor: true,
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm: {
+            srcs: ["vndk/v33/arm/libssl-v33.so"],
+            shared_libs: ["libcrypto-v33"],
+        },
+        android_arm64: {
+            srcs: ["vndk/v33/arm64/libssl-v33.so"],
+            shared_libs: ["libcrypto-v33"],
+        },
+    },
+    compile_multilib: "both",
+}
+
 cc_library {
     name: "libcrypto_shim",
     srcs: [
@@ -639,8 +658,16 @@ cc_prebuilt_library_shared {
 
 cc_library_shared {
     name: "libutils_shim",
-    shared_libs: ["libutils"],
-    srcs: ["libutils/String16.cpp"],
+    shared_libs: [
+        "libutils",
+        "libbase",
+        "liblog"
+    ],
+    srcs: [
+        "libutils/PropertyMap.cpp",
+        "libutils/String8.cpp",
+        "libutils/String16.cpp"
+    ],
     system_ext_specific: true,
     vendor_available: true,
 }
